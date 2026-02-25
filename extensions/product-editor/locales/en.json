@@ -1,0 +1,6 @@
+{
+  "name": "Product Editor",
+  "description": "Customize the product editor",
+  "version": "1.0.0",
+  "handle": "product-editor"
+}

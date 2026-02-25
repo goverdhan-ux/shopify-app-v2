@@ -1,0 +1,38 @@
+# Learn more about the configuration schema:
+# https://shopify.dev/docs/apps/tools/cli/configuration
+
+app_name = "Product Manager"
+handle = "product-manager"
+id = "gid://shopify/App/your-app-id"
+
+[app_proxy]
+url = ""
+subpath = ""
+prefix = ""
+
+[pos]
+embedded = false
+
+[webhooks]
+api_version = "2024-01"
+
+[[webhooks.subscriptions]]
+topics = ["products/create", "products/update", "products/delete"]
+uri = "/webhooks"
+
+[access_scopes]
+# Learn more at:
+# https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_products,read_collections,write_collections"
+
+[auth]
+redirect_urls = [
+  "https://your-app.vercel.app/auth/callback",
+  "http://localhost:3000/auth/callback"
+]
+
+[backend]
+  [backend.config]
+    # Optional: Add a port for the embedded app
+    # The default is 3000
+    port = 3000
